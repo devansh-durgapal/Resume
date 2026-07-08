@@ -1,0 +1,382 @@
+:root {
+  --ink: #101c2c;
+  --ink-soft: #3c4a5c;
+  --paper: #eef2f5;
+  --panel: #ffffff;
+  --line: #c7d0d9;
+  --teal: #1f6f5c;
+  --amber: #b9791f;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* ---------- Hero ---------- */
+
+.hero__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.hero__resume-link {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.hero__resume-link:hover {
+  border-bottom-color: var(--teal);
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.hero__title {
+  font-size: 17px;
+  color: var(--ink-soft);
+  margin: 10px 0 22px;
+  max-width: 46ch;
+}
+
+.hero__contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.hero__contact li {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 10px;
+  background: var(--panel);
+}
+
+.hero__contact a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero__contact a:hover {
+  color: var(--teal);
+}
+
+.hero__contact-static {
+  color: var(--ink-soft);
+}
+
+/* ---------- Eval log (signature element) ---------- */
+
+.eval-log {
+  margin: 40px 0 48px;
+  background: #0f1b2a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -18px rgba(16, 28, 44, 0.55);
+}
+
+.eval-log__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #9db3c4;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eval-log__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3fb28f;
+  box-shadow: 0 0 0 3px rgba(63, 178, 143, 0.18);
+}
+
+.eval-log__body {
+  padding: 14px 16px 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.eval-log__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #d6e0e8;
+}
+
+.eval-log__label::before {
+  content: '[metric] ';
+  color: #5c7284;
+}
+
+.eval-log__leader {
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.18);
+  transform: translateY(-4px);
+}
+
+.eval-log__value {
+  color: #6fd8b5;
+  font-weight: 600;
+  min-width: 4.5ch;
+  text-align: right;
+}
+
+.eval-log__source {
+  color: #5c7284;
+  font-size: 11px;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .eval-log__source {
+    display: inline;
+  }
+}
+
+/* ---------- Section labels ---------- */
+
+.section {
+  margin-top: 52px;
+}
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-label__index {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--teal);
+}
+
+.section-label__text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Projects ---------- */
+
+.projects {
+  display: grid;
+  gap: 16px;
+}
+
+.project-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+
+.project-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+.project-card__head h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 0;
+}
+
+.project-card__dates {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.project-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: #e4ede9;
+  color: var(--teal);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.chip--outline {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.project-card__bullets {
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.project-card__bullets li + li {
+  margin-top: 6px;
+}
+
+.project-card__link {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.project-card__link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Education ---------- */
+
+.education__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.education__row:last-child {
+  border-bottom: none;
+}
+
+.education__row h3 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  margin: 0 0 4px;
+}
+
+.education__detail {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.education__place {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.education__dates {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ---------- Skills ---------- */
+
+.skills {
+  display: grid;
+  gap: 16px;
+}
+
+.skills__group h4 {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
+
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Achievements ---------- */
+
+.achievements__row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.achievements__row:last-child {
+  border-bottom: none;
+}
+
+.achievements__row h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.achievements__row p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- Focus & motion ---------- */
+
+a:focus-visible,
+.hero__resume-link:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
